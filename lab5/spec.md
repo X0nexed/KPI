@@ -20,3 +20,8 @@
 | **Data Access**      | `CheckRepository`, `TableRepository` | Доступ до сутностей `CHECK` і `TABLE` за `table_id`         | **Provided:** `ICheckRepo`, `ITableRepo`; **Required:** `ISqlConnection`                                       |
 | **БД**               | `RestaurantDB (PostgreSQL)`          | Зберігання таблиць `CHECK` та `TABLE`                       | **Provided:** `ISqlConnection`                                                                                 |
 | **Зовнішні сервіси** | `Expirenza`, `ПРРО`                  | Онлайн-еквайринг та державна фіскалізація                   | `Expirenza` **Provided:** `IExpirenzaQr`, **Required:** `IPaymentWebhook`; `ПРРО` **Provided:** `IPrroGateway` |
+
+## 3. Критерії прийняття
+* Чітко виділено межу системи (`System Boundary`) та всі внутрішні шари (`UI`, `API`, `Сервіси`, `Data Access`, `БД`).
+* Для кожного модуля та зовнішньої інтеграції визначено `provided`/`required` інтерфейси й відсутні циклічні залежності між шарами.
+* Усі назви контрактів і сутностей узгоджено з попередніми лабораторними.
